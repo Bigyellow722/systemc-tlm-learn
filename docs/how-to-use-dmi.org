@@ -1,4 +1,6 @@
-
+#+title: how to use dmi interfaces
+#+author: lhkwqy
+#+date:
 
 
 * how to use dmi
