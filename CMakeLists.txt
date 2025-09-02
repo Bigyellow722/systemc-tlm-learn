@@ -25,6 +25,10 @@ add_executable(test1 examples/tlm2_getting_started_2cpp.cpp)
 target_link_libraries(test1 PRIVATE systemc)
 target_include_directories(test1 PRIVATE ${systemc_SOURCE_DIR}/src)
 
-add_executable(test2 examples/learn_dmi.cpp)
-target_link_libraries(test2 PRIVATE systemc)
-target_include_directories(test2 PRIVATE ${systemc_SOURCE_DIR}/src)
+add_executable(learn_dmi examples/learn_dmi.cpp)
+target_link_libraries(learn_dmi PRIVATE systemc)
+target_include_directories(learn_dmi PRIVATE ${systemc_SOURCE_DIR}/src)
+
+add_executable(learn_b_transport examples/learn_b_transport.cpp)
+target_link_libraries(learn_b_transport PRIVATE systemc)
+target_include_directories(learn_b_transport PRIVATE ${systemc_SOURCE_DIR}/src)
