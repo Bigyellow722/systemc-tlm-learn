@@ -1,0 +1,31 @@
+
+
+
+* how to use dmi
+
+** How to use dmi in initiator
+
+1. new a ~tlm::tlm_generic_payload~ variable, for example ~trans~, later we will pass it to ~get_direct_mem_ptr~ in order to get the details of dmi region.
+2. declare a ~tlm::tlm_dmi~ variable, for example ~dmi_data~
+3. call ~dmi_data.init()~
+4. call ~socket->get_direct_mem_ptr(*trans, dmi_data);~
+5. read data from ~dmi_data.get_dmi_ptr()~ or write data to ~dmi_data.get_dmi_ptr()~
+6. after transfering data, ~wait(dmi_data.get_write_latency)~
+7. [optional] initiator can implement the ~invalidate_direct_mem_ptr~ interface, and register it to socket. target can call this interface by socket.
+
+#+begin_src cpp
+  virtual bool get_direct_mem_ptr(tlm::tlm_generic_payload & trans,
+                                  tlm::tlm_dmi& dmi_data);
+#+end_src
+
+
+** How to use dmi in target
+
+1. target needs to implement the ~get_direct_mem_ptr~, and registers it to socket
+   1. permit access, call ~dmi_data.allow_read_write()~
+   2. set dmi ptr, call ~dmi_data.set_dmi_ptr((unsigned char*)mem)~
+   3. set the start address of the dmi region, call ~dmi_data.set_start_address(0)~
+   4. set the end address of the dmi region, call ~dmi_data.set_end_address(bytes of mem)~
+   5. set read latency, call ~dmi_data.set_read_latency((sc_time)10 NS)~
+   6. set write latency, call ~dmi_data.set_write_latency((sc_time)10 NS)~
+2. [optional] the dmi region maybe be invalid with the changing of states. target can invalid this region by call ~socket->invalidate_direct_mem_ptr~ 

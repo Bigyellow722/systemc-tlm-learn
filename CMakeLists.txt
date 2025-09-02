@@ -24,3 +24,7 @@ target_include_directories(${PROJECT_NAME} PRIVATE ${systemc_SOURCE_DIR}/src)
 add_executable(test1 examples/tlm2_getting_started_2cpp.cpp)
 target_link_libraries(test1 PRIVATE systemc)
 target_include_directories(test1 PRIVATE ${systemc_SOURCE_DIR}/src)
+
+add_executable(test2 examples/learn_dmi.cpp)
+target_link_libraries(test2 PRIVATE systemc)
+target_include_directories(test2 PRIVATE ${systemc_SOURCE_DIR}/src)
